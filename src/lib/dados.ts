@@ -54,6 +54,6 @@ export const ANO_FONTES = Math.max(...csv('fontes-de-receita').map((l) => +l.ano
 export const fontesComparaveis = (id: Id) => { const m = new Map(fontes(id, ANO_FONTES).map(([n, , z]) => [n, z])); const g = (...n: string[]) => n.reduce((s, k) => s + (m.get(k) ?? 0), 0); return [g('TV'), g('Marketing'), g('Venda de jogadores'), g('Estádio', 'Bilheteria'), g('Sócio-torcedor', 'Clube social')]; };
 export const NOMES_FONTES = F5;
 export const BRASILEIRAO = csv('brasileirao').map((l) => ({ clube: l.clube as Id, ano: +l.ano, receita: +l.posicao_receita, tabela: +l.posicao_brasileirao }));
-export const HISTORIAS: Record<string, Record<number, { titulo?: string; grafico?: string; texto?: string; quadrados?: number }>> = yml('historias') ?? {};
+export const HISTORIAS: Record<string, Record<number, { titulo?: string; grafico?: string; texto?: string; quadrados?: number; destaque?: string }>> = yml('historias') ?? {};
 export const CORRECOES: { data: string; clube: string; ano: number; o_que: string; de: number; para: number; motivo: string }[] = yml('correcoes') ?? [];
 export const FOLHAS_OK = CLUBES.every(({ id }) => temporada(id, ANO_COMPLETO)?.folha);

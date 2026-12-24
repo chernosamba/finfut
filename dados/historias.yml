@@ -1,5 +1,6 @@
 # Título e abertura de cada temporada. O que não estiver aqui o site escreve sozinho, a partir dos números.
 # grafico: cascata | fluxo | trajetoria | posicao | area | resultado | bolas | quadrados | regua
+# destaque: (opcional) fonte de receita colorida no gráfico de fluxo
 # quadrados: (opcional) quantos quadrados amarelos desenhar além dos 100
 sao-paulo:
   2025: { titulo: Um desconto de impostos salvou o ano, grafico: cascata }
@@ -20,7 +21,7 @@ cruzeiro:
 fluminense:
   2025: { titulo: O dinheiro da TV triplicou em um ano, grafico: fluxo }
 gremio:
-  2025: { titulo: A doação da Arena engordou a receita, grafico: fluxo, texto: "A linha Outras inclui a doação da Arena, que não se repete." }
+  2025: { titulo: A doação da Arena engordou a receita, grafico: fluxo, destaque: Outras, texto: "A linha Outras inclui a doação da Arena, que não se repete." }
 internacional:
   2025: { titulo: "Faturou 27% a mais e fechou perto do zero", grafico: resultado }
 santos:
