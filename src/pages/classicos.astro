@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import { CLUBES, CLASSICOS } from '../lib/clubes';
+import { ANO_FONTES, NOMES_FONTES, RESULTADOS, TEMPORADAS, fontesComparaveis } from '../lib/dados';
+import { camisa } from '../lib/camisas';
+import { duelo, type Lado } from '../lib/duelo';
+const L: Record<string, Lado> = Object.fromEntries(CLUBES.map((c) => [c.id, { id: c.id, nome: c.nome, campo: c.campo, linha: c.linha, tom: c.tom, t: TEMPORADAS[c.id].map(({ ano, receita, semVendas, custo, resultado, divida }) => ({ ano, receita, semVendas, custo, resultado, divida })), r: RESULTADOS[c.id], f: fontesComparaveis(c.id) }]));
+const S = Object.fromEntries(CLUBES.map((c) => [c.id, camisa(c.id, 0, 0, 40, { traco: 0.7 })]));
+const a = 'sao-paulo', b = 'palmeiras', d = duelo(L[a], L[b], NOMES_FONTES);
+---
+<Base titulo="Clássicos: quem ganha nas contas | FinFut" descricao="Escolha dois clubes e veja o placar financeiro do clássico." atual="Clássicos">
+<main id="conteudo">
+<div class="largura"><h1 class="pular">Clássicos</h1><div class="classicos" role="group" aria-label="Clássicos">{CLASSICOS.map(([n, x, y]) => <button type="button" data-a={x} data-b={y} aria-pressed={x === a && y === b ? 'true' : 'false'}>{n}</button>)}</div></div>
+<section class="jogo" id="jogo" style={`background:linear-gradient(90deg,${d.ca} 0 50%,${d.cb} 50% 100%)`}><div class="largura"><div class="campo">
+{(['a', 'b'] as const).map((l, i) => <Fragment>{i === 1 && <div class="placar" aria-live="polite"><span id="ga">{d.placar[0]}</span><small>×</small><span id="gb">{d.placar[1]}</span></div>}<div class="lado"><svg id={`c${l}`} viewBox="-.6 1.6 41.2 37" aria-hidden="true" set:html={S[i ? b : a]} /><label>{i ? 'Visitante' : 'Mandante'}<select id={`s${l}`}>{CLUBES.map((c) => <option value={c.id} selected={c.id === (i ? b : a)}>{c.nome}</option>)}</select></label></div></Fragment>)}
+</div></div></section>
+<section class="secao"><div class="largura dupla"><div class="coluna"><h2>Um gol para cada conta vencida</h2><p>Vence quem fatura mais, vive menos de vender jogador, tem o melhor resultado, deve menos em relação ao que fatura e gasta a menor parte da receita com o futebol. Empate não vale gol.</p><p class="nota">Contas de <span id="ano">{d.ano}</span>.</p></div>
+<ul class="gols" id="gols">{d.gols.map((g) => <li><i class={g.q > 0 ? 'v' : ''}></i><b>{g.a}</b><span>{g.n}</span><b>{g.b}</b><i class={g.q < 0 ? 'v' : ''}></i></li>)}</ul></div></section>
+<section class="secao" style="padding-top:0"><div class="largura"><h2 id="lead">{d.titulo}</h2><div class="grafico" id="receita"><div class="largo" set:html={d.receita(1160)} /><div class="estreito" set:html={d.receita(350)} /></div><p class="nota">Receita total em R$ milhões. A área entre as linhas leva a cor de quem faturou mais.</p></div></section>
+<section class="secao cinza"><div class="largura dupla"><div class="coluna"><h2>De onde veio o dinheiro em {ANO_FONTES}</h2><div class="grafico" id="fontes"><div class="largo" set:html={d.fontes(540)} /><div class="estreito" set:html={d.fontes(350)} /></div></div>
+<div class="coluna"><h2>Quem fechou no azul</h2><div class="grafico" id="resultados"><div class="largo" set:html={d.resultados(540)} /><div class="estreito" set:html={d.resultados(350)} /></div><p class="nota">Resultado de cada ano. Acima da linha é superávit. Dados: Sports Value.</p></div></div></section>
+</main>
+<script type="application/json" id="dados" set:html={JSON.stringify({ L, S, n: NOMES_FONTES })} />
+<script>
+import { duelo } from '../lib/duelo';
+const { L, S, n } = JSON.parse(document.getElementById('dados')!.textContent!), $ = (i: string) => document.getElementById(i)!, sa = $('sa') as HTMLSelectElement, sb = $('sb') as HTMLSelectElement;
+function jogar(guardar = true) {
+  const d = duelo(L[sa.value], L[sb.value], n);
+  $('ca').innerHTML = S[sa.value]; $('cb').innerHTML = S[sb.value]; $('ga').textContent = String(d.placar[0]); $('gb').textContent = String(d.placar[1]); $('ano').textContent = String(d.ano); $('lead').textContent = d.titulo;
+  $('jogo').style.background = `linear-gradient(90deg,${d.ca} 0 50%,${d.cb} 50% 100%)`;
+  $('gols').innerHTML = d.gols.map((g) => `<li><i class="${g.q > 0 ? 'v' : ''}"></i><b>${g.a}</b><span>${g.n}</span><b>${g.b}</b><i class="${g.q < 0 ? 'v' : ''}"></i></li>`).join('');
+  for (const [id, f, w] of [['receita', d.receita, 1160], ['fontes', d.fontes, 540], ['resultados', d.resultados, 540]] as const) { $(id).querySelector('.largo')!.innerHTML = f(w); $(id).querySelector('.estreito')!.innerHTML = f(350); }
+  document.querySelectorAll<HTMLElement>('.classicos button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.a === sa.value && x.dataset.b === sb.value)));
+  if (guardar) history.replaceState(null, '', `#${sa.value}-x-${sb.value}`);
+}
+sa.addEventListener('change', () => jogar()); sb.addEventListener('change', () => jogar());
+document.querySelectorAll<HTMLElement>('.classicos button').forEach((x) => x.addEventListener('click', () => { sa.value = x.dataset.a!; sb.value = x.dataset.b!; jogar(); }));
+const [x, y] = location.hash.slice(1).split('-x-'); if (L[x] && L[y]) { sa.value = x; sb.value = y; jogar(false); }
+</script>
+</Base>

@@ -1,0 +1,11 @@
+---
+import type { Secao } from '../lib/historias';
+import type { Balanco } from '../lib/dados';
+interface Props { s: Secao; b?: Balanco; parte: 'cima' | 'baixo' }
+const { s, b, parte } = Astro.props;
+---
+{parte === 'cima' && <h2>{s.titulo}</h2>}
+{parte === 'baixo' && <Fragment>
+{s.texto && <p>{s.texto}</p>}
+{(s.nota || s.paginas) && <p class="nota">{s.nota} {s.paginas && b && <Fragment>Fonte: balanço do clube, {[...new Set(s.paginas)].map((p, i, l) => <Fragment>{i ? (i === l.length - 1 ? ' e ' : ', ') : ''}<a href={`${b.fonte.url}#page=${p}`}>página {p}</a></Fragment>)}.</Fragment>}</p>}
+</Fragment>}

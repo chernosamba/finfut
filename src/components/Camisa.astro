@@ -1,0 +1,7 @@
+---
+import { camisa } from '../lib/camisas';
+import type { Id } from '../lib/clubes';
+interface Props { id: Id; uniforme?: 1 | 2; contorno?: string; traco?: number }
+const { id, uniforme = 1, contorno, traco = 1.1 } = Astro.props;
+---
+<svg viewBox="-.6 1.6 41.2 37" aria-hidden="true" set:html={camisa(id, 0, 0, 40, { uniforme, contorno, traco })} />

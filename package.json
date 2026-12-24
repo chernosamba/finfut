@@ -1,0 +1,19 @@
+{
+  "name": "finfut",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "validar": "node scripts/validar.mjs",
+    "test": "node --test testes/*.test.mjs",
+    "build": "npm run validar && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource/sofia-sans-extra-condensed": "^5.3.1",
+    "@fontsource/sofia-sans-semi-condensed": "^5.3.1",
+    "astro": "^7.5.3",
+    "yaml": "^2.9.1"
+  }
+}

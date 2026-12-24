@@ -1,0 +1,8 @@
+---
+import PaginaClube from '../../../components/PaginaClube.astro';
+import { CLUBES } from '../../../lib/clubes';
+import { TEMPORADAS } from '../../../lib/dados';
+export const getStaticPaths = () => CLUBES.flatMap((c) => TEMPORADAS[c.id].map((t) => ({ params: { clube: c.id, ano: String(t.ano) }, props: { c, ano: t.ano } })));
+const { c, ano } = Astro.props;
+---
+<PaginaClube c={c} ano={ano} />

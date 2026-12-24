@@ -1,0 +1,6 @@
+---
+import type { Desenho } from '../lib/graficos';
+interface Props { desenho: Desenho; largo?: boolean }
+const { desenho, largo } = Astro.props;
+---
+<div class="grafico"><div class="largo" set:html={desenho(largo ? 1160 : 540)} /><div class="estreito" set:html={desenho(350)} /></div>

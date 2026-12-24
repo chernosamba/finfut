@@ -1,0 +1,29 @@
+# Título e abertura de cada temporada. O que não estiver aqui o site escreve sozinho, a partir dos números.
+# grafico: cascata | fluxo | trajetoria | posicao | area | resultado | bolas | quadrados | regua
+# quadrados: (opcional) quantos quadrados amarelos desenhar além dos 100
+sao-paulo:
+  2025: { titulo: Um desconto de impostos salvou o ano, grafico: cascata }
+  2024: { titulo: "Gastou R$ 140 para cada R$ 100 que entraram", grafico: quadrados, quadrados: 40, texto: "Entraram R$ 728 milhões líquidos e saíram R$ 1,015 bilhão. A diferença equivale a quase cinco meses de receita." }
+flamengo:
+  2025: { titulo: A venda de jogadores quase quintuplicou em um ano, grafico: fluxo }
+  2023: { titulo: A dívida quase sumiu, grafico: trajetoria }
+palmeiras:
+  2025: { titulo: "Vendeu R$ 602 milhões em jogadores", grafico: bolas }
+botafogo:
+  2025: { titulo: Mais da metade do dinheiro veio da venda de jogadores, grafico: fluxo }
+corinthians:
+  2025: { titulo: A dívida triplicou desde 2019, grafico: trajetoria }
+atletico-mg:
+  2025: { titulo: "Perdeu R$ 132 para cada R$ 100 que faturou", grafico: quadrados }
+cruzeiro:
+  2025: { titulo: "O marketing foi de R$ 73 milhões para R$ 332 milhões", grafico: fluxo }
+fluminense:
+  2025: { titulo: O dinheiro da TV triplicou em um ano, grafico: fluxo }
+gremio:
+  2025: { titulo: A doação da Arena engordou a receita, grafico: fluxo, texto: "A linha Outras inclui a doação da Arena, que não se repete." }
+internacional:
+  2025: { titulo: "Faturou 27% a mais e fechou perto do zero", grafico: resultado }
+santos:
+  2025: { titulo: "A receita cresceu 48%. O déficit continuou.", grafico: area }
+vasco:
+  2025: { titulo: O primeiro lucro desde 2021, grafico: resultado, texto: "Segundo o Conselho Fiscal, o lucro vem dos efeitos contábeis da recuperação judicial." }

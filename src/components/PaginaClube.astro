@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Grafico from './Grafico.astro';
+import Camisa from './Camisa.astro';
+import Titulo from './Titulo.astro';
+import { fundo } from '../lib/camisas';
+import { pagina, type Secao } from '../lib/historias';
+import { VERMELHO, TINTA } from '../lib/graficos';
+import { nf } from '../lib/numeros';
+import { link } from '../lib/link';
+import type { Clube } from '../lib/clubes';
+interface Props { c: Clube; ano: number }
+const { c, ano } = Astro.props;
+const P = pagina(c, ano), f = fundo(c.id, P.u), cor = c.tom === 'vermelho' ? c.campo : VERMELHO, ultimo = P.anos.at(-1);
+const url = (a: number) => link(`clubes/${c.id}/${a === ultimo ? '' : a + '/'}`);
+const blocos: Secao[][] = [];
+for (let i = 0; i < P.secoes.length; i++) { const s = P.secoes[i], n = P.secoes[i + 1], ok = (x?: Secao) => x && !x.largo && x.fundo !== 'campo'; if (ok(s) && ok(n)) { blocos.push([s, n]); i++; } else blocos.push([s]); }
+const estilo = (s: Secao) => s.fundo === 'campo' ? `background:${c.campo};color:#fff` : undefined;
+const opinioes: Record<string, string> = { sem_ressalva: 'O auditor assinou sem ressalva', com_ressalva: 'O auditor assinou com ressalva', adversa: 'O auditor reprovou as contas', abstencao: 'O auditor não deu opinião' };
+---
+<Base titulo={`${c.nome} ${ano}: ${P.titulo} | FinFut`} descricao={`As contas do ${c.nome} em ${ano}: receita de R$ ${nf(P.t.receita)} milhões, dívida de R$ ${nf(P.t.divida)} milhões e resultado de R$ ${nf(P.t.resultado)} milhões.`} atual="Clubes" topo={f.caixa ? '#fff' : c.id === 'vasco' || f.css.startsWith('linear') ? (f.tinta === '#fff' ? TINTA : '#fff') : f.css} tinta={f.tinta}>
+<main id="conteudo">
+<section class="topo" style={`background:${f.css};color:${f.tinta}`}><div class="largura">
+<div class:list={['texto', f.caixa && 'caixa']}><p class="qual">{c.nome}, {ano}</p><h1>{P.titulo}</h1></div>
+<div class:list={['manto', f.caixa && 'caixa']}><Camisa id={c.id} uniforme={P.u} contorno={f.caixa ? TINTA : f.tinta} /></div>
+</div></section>
+<div class="largura legenda"><ul class="temporadas" aria-label="Temporadas">{P.resultados.map(([a, v]) => { const tem = P.anos.includes(a), sinal = v >= 0 ? 'S' : 'D'; const dentro = <Fragment><i style={`background:${v >= 0 ? TINTA : cor}`}>{sinal}</i><b>{a}</b>{nf(v)}</Fragment>; return <li>{tem ? <a href={url(a)} aria-current={a === ano ? 'page' : undefined}>{dentro}</a> : <span class="t">{dentro}</span>}</li>; })}</ul>
+<p>S é superávit, D é déficit, em R$ milhões. Toque num ano para abrir a temporada.</p></div>
+{blocos.map((g) => g.length === 2
+  ? <section class="secao cinza"><div class="largura dupla">{g.map((s) => <div class="coluna"><Titulo s={s} b={P.b} parte="cima" /><Grafico desenho={s.desenho!} /><Titulo s={s} b={P.b} parte="baixo" /></div>)}</div></section>
+  : g.map((s) => <section class:list={['secao', s.fundo]} style={estilo(s)}>{s.largo
+    ? <div class="largura"><Titulo s={s} b={P.b} parte="cima" /><Grafico desenho={s.desenho!} largo /><Titulo s={s} b={P.b} parte="baixo" /></div>
+    : <div class="largura dupla meio"><div class="coluna"><Titulo s={s} b={P.b} parte="cima" /><Titulo s={s} b={P.b} parte="baixo" /></div><Grafico desenho={s.desenho!} /></div>}</section>))}
+{P.b && <section class="secao tinta"><div class="largura dupla"><div class="coluna"><h2>{opinioes[P.b.auditoria.opiniao]}</h2>{P.b.auditoria.resumo && <p>{P.b.auditoria.resumo} <a href={`${P.b.fonte.url}#page=${P.b.auditoria.pag}`}>Página {P.b.auditoria.pag} do balanço</a>.</p>}</div>{P.b.observacoes?.map((o) => <div class="coluna"><h2>{o.titulo}</h2><p>{o.texto}</p></div>)}</div></section>}
+<div class="largura" style="padding-block:28px"><p class="nota">{P.b ? <Fragment>Fonte: <a href={P.b.fonte.url}>{P.b.fonte.titulo}</a>. {P.b.status === 'rascunho' && 'Leitura ainda não revisada. '}</Fragment> : null}{P.t.origem === 'levantamento' && 'As comparações entre clubes e entre anos usam o levantamento da Sports Value de maio de 2026.'}</p></div>
+</main>
+</Base>

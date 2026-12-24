@@ -1,0 +1,161 @@
+clube,ano,fonte,valor
+atletico-mg,2024,Venda de jogadores,183
+atletico-mg,2025,Venda de jogadores,203
+atletico-mg,2024,TV,248
+atletico-mg,2025,TV,184
+atletico-mg,2024,Patrimônio,60
+atletico-mg,2025,Patrimônio,61
+atletico-mg,2024,Marketing,59
+atletico-mg,2025,Marketing,58
+atletico-mg,2024,Estádio,81
+atletico-mg,2025,Estádio,51
+atletico-mg,2024,Sócio-torcedor,32
+atletico-mg,2025,Sócio-torcedor,37
+atletico-mg,2024,Outras,11
+atletico-mg,2025,Outras,77
+botafogo,2024,Venda de jogadores,96
+botafogo,2025,Venda de jogadores,733
+botafogo,2024,TV,358
+botafogo,2025,TV,380
+botafogo,2024,Marketing,59
+botafogo,2025,Marketing,96
+botafogo,2024,Loja,66
+botafogo,2025,Loja,61
+botafogo,2024,Sócio-torcedor,49
+botafogo,2025,Sócio-torcedor,52
+botafogo,2024,Estádio,61
+botafogo,2025,Estádio,41
+botafogo,2024,Outras,15
+botafogo,2025,Outras,24
+corinthians,2024,TV,284
+corinthians,2025,TV,363
+corinthians,2024,Marketing,297
+corinthians,2025,Marketing,278
+corinthians,2024,Estádio,94
+corinthians,2025,Estádio,119
+corinthians,2024,Venda de jogadores,338
+corinthians,2025,Venda de jogadores,107
+corinthians,2024,Sócio-torcedor,50
+corinthians,2025,Sócio-torcedor,62
+corinthians,2024,Clube social,27
+corinthians,2025,Clube social,30
+corinthians,2024,Outras,26
+corinthians,2025,Outras,13
+cruzeiro,2024,Marketing,73
+cruzeiro,2025,Marketing,332
+cruzeiro,2024,TV,138
+cruzeiro,2025,TV,176
+cruzeiro,2024,Estádio,51
+cruzeiro,2025,Estádio,69
+cruzeiro,2024,Sócio-torcedor,32
+cruzeiro,2025,Sócio-torcedor,51
+cruzeiro,2024,Venda de jogadores,75
+cruzeiro,2025,Venda de jogadores,35
+cruzeiro,2024,Outras,2
+cruzeiro,2025,Outras,13
+flamengo,2024,TV,454
+flamengo,2025,TV,612
+flamengo,2024,Marketing,420
+flamengo,2025,Marketing,541
+flamengo,2024,Venda de jogadores,107
+flamengo,2025,Venda de jogadores,519
+flamengo,2024,Estádio,166
+flamengo,2025,Estádio,234
+flamengo,2024,Sócio-torcedor,78
+flamengo,2025,Sócio-torcedor,88
+flamengo,2024,Clube social,45
+flamengo,2025,Clube social,71
+flamengo,2024,Outras,64
+flamengo,2025,Outras,25
+fluminense,2024,TV,167
+fluminense,2025,TV,526
+fluminense,2024,Venda de jogadores,268
+fluminense,2025,Venda de jogadores,233
+fluminense,2024,Marketing,78
+fluminense,2025,Marketing,132
+fluminense,2024,Sócio-torcedor,70
+fluminense,2025,Sócio-torcedor,60
+fluminense,2024,Estádio,29
+fluminense,2025,Estádio,44
+fluminense,2024,Clube social,22
+fluminense,2025,Clube social,27
+fluminense,2024,Outras,49
+fluminense,2025,Outras,0
+gremio,2024,TV,179
+gremio,2025,TV,156
+gremio,2024,Marketing,97
+gremio,2025,Marketing,147
+gremio,2024,Venda de jogadores,106
+gremio,2025,Venda de jogadores,127
+gremio,2024,Sócio-torcedor,99
+gremio,2025,Sócio-torcedor,70
+gremio,2024,Estádio,12
+gremio,2025,Estádio,4
+gremio,2024,Outras,120
+gremio,2025,Outras,233
+internacional,2024,TV,142
+internacional,2025,TV,202
+internacional,2024,Venda de jogadores,178
+internacional,2025,Venda de jogadores,186
+internacional,2024,Marketing,88
+internacional,2025,Marketing,147
+internacional,2024,Sócio-torcedor,86
+internacional,2025,Sócio-torcedor,98
+internacional,2024,Estádio,19
+internacional,2025,Estádio,20
+internacional,2024,Outras,4
+internacional,2025,Outras,3
+palmeiras,2024,Venda de jogadores,440
+palmeiras,2025,Venda de jogadores,602
+palmeiras,2024,TV,234
+palmeiras,2025,TV,527
+palmeiras,2024,Marketing,189
+palmeiras,2025,Marketing,249
+palmeiras,2024,Estádio,86
+palmeiras,2025,Estádio,95
+palmeiras,2024,Sócio-torcedor,74
+palmeiras,2025,Sócio-torcedor,74
+palmeiras,2024,Clube social,68
+palmeiras,2025,Clube social,71
+palmeiras,2024,Outras,182
+palmeiras,2025,Outras,79
+santos,2024,Venda de jogadores,207
+santos,2025,Venda de jogadores,189
+santos,2024,TV,70
+santos,2025,TV,174
+santos,2024,Marketing,89
+santos,2025,Marketing,142
+santos,2024,Sócio-torcedor,28
+santos,2025,Sócio-torcedor,57
+santos,2024,Estádio,12
+santos,2025,Estádio,14
+santos,2024,Outras,53
+santos,2025,Outras,102
+sao-paulo,2024,Venda de jogadores,93
+sao-paulo,2025,Venda de jogadores,284
+sao-paulo,2024,TV,239
+sao-paulo,2025,TV,245
+sao-paulo,2024,Marketing,99
+sao-paulo,2025,Marketing,154
+sao-paulo,2024,Estádio,74
+sao-paulo,2025,Estádio,119
+sao-paulo,2024,Clube social,73
+sao-paulo,2025,Clube social,74
+sao-paulo,2024,Bilheteria,96
+sao-paulo,2025,Bilheteria,64
+sao-paulo,2024,Sócio-torcedor,52
+sao-paulo,2025,Sócio-torcedor,56
+sao-paulo,2024,Outras,11
+sao-paulo,2025,Outras,89
+vasco,2024,TV,147
+vasco,2025,TV,213
+vasco,2024,Venda de jogadores,170
+vasco,2025,Venda de jogadores,124
+vasco,2024,Marketing,60
+vasco,2025,Marketing,117
+vasco,2024,Estádio,34
+vasco,2025,Estádio,59
+vasco,2024,Sócio-torcedor,54
+vasco,2025,Sócio-torcedor,47
+vasco,2024,Outras,10
+vasco,2025,Outras,11

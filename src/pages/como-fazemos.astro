@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { BALANCOS, CORRECOES } from '../lib/dados';
+import { clube } from '../lib/clubes';
+import { nf } from '../lib/numeros';
+import { link } from '../lib/link';
+const repo = process.env.REPO_URL;
+---
+<Base titulo="Como fazemos | FinFut" descricao="De onde vêm os números, como cada conta é feita e o que já foi corrigido." atual="Como fazemos">
+<main id="conteudo" class="largura texto-corrido" style="padding-block:20px 72px">
+<h1>Como fazemos</h1>
+<h2>De onde vêm os números</h2>
+<p>As comparações de 2019 a 2025 usam o <a href="https://www.sportsvalue.com.br/wp-content/uploads/2026/05/Financas-clubes-2025-Publicado-em-maio-de-2026-2.pdf">levantamento da Sports Value</a> de maio de 2026, que aplica o mesmo critério aos 12 clubes. A posição no Brasileirão vem do <a href="https://www.ey.com/content/dam/ey-unified-site/ey-com/pt-br/insights/media-entertainment/documents/ey-brasil-relatorio-financeiro-clubes-2025.pdf">levantamento da EY</a>.</p>
+<p>Quando o balanço de um clube entra no site, a página dele passa a mostrar as contas do documento, com o link para a página do PDF. A partir de 2026, as comparações também saem dos balanços.</p>
+<h2>Balanços já lidos</h2>
+<table class="tabela"><thead><tr><th scope="col">Clube</th><th scope="col">Ano</th><th scope="col">Situação</th><th scope="col">Documento</th></tr></thead><tbody>{BALANCOS.map((b) => <tr><td><a href={link(`clubes/${b.clube}/${b.ano}/`)}>{clube(b.clube).nome}</a></td><td>{b.ano}</td><td>{b.status === 'revisado' ? 'Conferido' : 'Falta conferir'}</td><td><a href={b.fonte.url}>PDF</a></td></tr>)}</tbody></table>
+<h2>Como cada conta é feita</h2>
+<ul>
+<li><strong>Receita:</strong> tudo o que o clube faturou no ano, com a venda de jogadores.</li>
+<li><strong>Custo do futebol:</strong> salários, direitos de imagem, amortização de contratos, jogos e demais gastos do departamento.</li>
+<li><strong>Resultado:</strong> superávit ou déficit publicado. Descontos em dívidas podem inflar esse número, e a página do clube avisa quando isso acontece.</li>
+<li><strong>Dívida de 2019 a 2025:</strong> critério da Sports Value.</li>
+<li><strong>Dívida lida em balanço:</strong> critério da ANRESF, a agência do fair play da CBF. É o passivo circulante mais o não circulante, menos as receitas a apropriar e os adiantamentos de contratos.</li>
+<li><strong>Receita recorrente:</strong> a receita sem venda de jogadores e sem o que não se repete, como um desconto de impostos.</li>
+</ul>
+<p>Os valores não são corrigidos pela inflação. Um campo sem número significa que o clube não divulgou.</p>
+<h2>O que pode enganar</h2>
+<p>Atlético-MG, Botafogo, Cruzeiro e Vasco viraram SAF no meio da série. Os anos anteriores são da associação, então parte da mudança vem da troca de empresa. Corinthians, Palmeiras e Internacional têm dívida de estádio somada ao total.</p>
+<h2 id="correcoes">Correções</h2>
+<p>Achou um número errado? {repo ? <a href={`${repo}/issues/new`}>Abra um aviso no GitHub</a> : 'Abra um aviso no repositório do projeto no GitHub'} com o clube, o ano e a página do balanço.</p>
+{CORRECOES.length ? <ul>{CORRECOES.map((c) => <li>{new Date(c.data).toLocaleDateString('pt-BR', { timeZone: 'UTC' })}, {clube(c.clube).nome} {c.ano}: {c.o_que} passou de {nf(c.de)} para {nf(c.para)}. {c.motivo}.</li>)}</ul> : <p>Nenhuma correção até agora.</p>}
+</main>
+</Base>

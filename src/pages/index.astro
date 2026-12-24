@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import Grafico from '../components/Grafico.astro';
+import Camisa from '../components/Camisa.astro';
+import { camisa } from '../lib/camisas';
+import { CLUBES, clube } from '../lib/clubes';
+import { ANOS, ANO_COMPLETO, BRASILEIRAO, RESULTADOS, comDados, temporada } from '../lib/dados';
+import { bolso, corrida, dispersao } from '../lib/graficos';
+import { extenso, maiuscula, nf } from '../lib/numeros';
+import { link } from '../lib/link';
+const anos = ANOS.filter((a) => comDados(a).length >= 3), atual = ANO_COMPLETO;
+const quadro = Object.fromEntries(anos.map((a) => [a, comDados(a).map((c) => ({ c, t: temporada(c.id, a)! }))]));
+const ultimo = atual;
+const titulos = Object.fromEntries(anos.map((a) => { const d = quadro[a], n = d.filter((x) => x.t.divida > x.t.receita).length, p = a === ultimo; return [a, `${maiuscula(extenso(n))} ${d.length === 12 ? 'dos 12' : `dos ${d.length} que publicaram`} ${n === 1 ? (p ? 'deve' : 'devia') : p ? 'devem' : 'deviam'} mais do que ${n === 1 ? (p ? 'fatura' : 'faturava') : p ? 'faturam' : 'faturavam'} no ano`]; }));
+const D = [dispersao(1160, quadro), dispersao(350, quadro)];
+const cheios = anos.filter((a) => comDados(a).length === 12), rk = (a: number) => [...CLUBES].sort((p, q) => temporada(q.id, a)!.receita - temporada(p.id, a)!.receita).map((c) => c.id);
+const r0 = rk(cheios[0]), r1 = rk(cheios.at(-1)!), mov = CLUBES.map((c) => ({ c, de: r0.indexOf(c.id) + 1, para: r1.indexOf(c.id) + 1 })).sort((p, q) => q.de - q.para - (p.de - p.para)), sobe = mov.slice(0, 2), cai = mov.at(-1)!;
+const ord = (n: number, N = 12) => (n === N ? 'último' : n === 1 ? 'primeiro' : ['', '', 'segundo', 'terceiro', 'quarto', 'quinto', 'sexto'][n] ?? `${n}º`);
+const somar = (id: any) => RESULTADOS[id as keyof typeof RESULTADOS].reduce((s, [, v]) => s + v, 0), linhas = [...CLUBES].sort((p, q) => somar(q.id) - somar(p.id)), colunas = [...new Set(Object.values(RESULTADOS).flat().map(([a]) => a))].sort().slice(-8);
+const mix = (b: string, t: number) => { const h = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)), a = h('#EFEFEC'), z = h(b); return `rgb(${a.map((v, i) => Math.round(v + (z[i] - v) * t)).join(' ')})`; };
+const cel = (v?: number) => { if (v === undefined) return { s: 'background:#fff', t: '' }; const k = Math.min(1, (Math.abs(v) / 300) ** 0.6); return { s: `background:${mix(v >= 0 ? '#1C4DB0' : '#C4161C', k)};color:${k > 0.55 ? '#fff' : '#15181B'}`, t: nf(v) }; };
+const verm = linhas.map((c) => ({ c, n: colunas.filter((a) => (RESULTADOS[c.id].find((r) => r[0] === a)?.[1] ?? 0) < 0) })).sort((p, q) => p.n.length - q.n.length)[0];
+const anoB = Math.max(...BRASILEIRAO.map((x) => x.ano)), tab = BRASILEIRAO.filter((x) => x.ano === anoB).map((x) => ({ c: clube(x.clube), receita: x.receita, tabela: x.tabela })), acima = [...tab].sort((p, q) => q.receita - q.tabela - (p.receita - p.tabela))[0], abaixo = [...tab].sort((p, q) => p.receita - p.tabela - (q.receita - q.tabela)).slice(0, 2);
+const curto = (n: string) => n.replace('Internacional', 'Inter');
+const prox = ANOS.at(-1)! > atual ? ANOS.at(-1)! : atual + 1, ok = CLUBES.filter((c) => temporada(c.id, prox));
+---
+<Base titulo="FinFut: as contas dos 12 grandes" descricao="Receita, dívida e resultado dos 12 grandes clubes do Brasil, ano a ano, a partir dos balanços." atual="Início" topo="#FFCE1F">
+<main id="conteudo">
+<section style="background:#FFCE1F"><div class="largura" style="padding-block:18px 36px;display:flex;flex-direction:column;gap:18px">
+<h1 id="titulo" style="max-width:20ch" aria-live="polite">{titulos[ultimo]}</h1>
+<div class="anos" role="group" aria-label="Temporada">{anos.map((a) => <button type="button" data-ano={a} aria-pressed={a === ultimo ? 'true' : 'false'}>{a}</button>)}</div>
+<div class="grafico">{D.map((d, i) => <div class={i ? 'estreito' : 'largo'}><svg viewBox={`0 0 ${d.w} ${d.h}`} role="img" aria-label="Receita e dívida de cada clube no ano escolhido"><g set:html={d.moldura} />{CLUBES.map((c) => { const q = d.quadros[ultimo][c.id]; return <g data-guia={c.id} style={q ? '' : 'display:none'}><line x1={q?.[0]} y1={q?.[1]} x2={q?.[2]} y2={q?.[3]} stroke="#15181B"></line><circle cx={q?.[0]} cy={q?.[1]} r="3.5" fill="#15181B"></circle></g>; })}{CLUBES.map((c) => { const q = d.quadros[ultimo][c.id]; return <a href={link(`clubes/${c.id}/`)} aria-label={c.nome} data-camisa={c.id} class="mv" style={q ? `transform:translate(${q[2]}px,${q[3]}px)` : 'display:none'} set:html={camisa(c.id, -d.ts / 2, -d.ts * 0.55, d.ts) + `<text y="${d.ts * 0.45 + d.z * 0.95}" font-size="${d.z}" font-weight="700" text-anchor="middle" fill="#15181B"${d.halo}>${d.sigla ? c.sigla : c.nome}</text>`} />; })}</svg></div>)}</div>
+<p class="nota">Toque numa camisa para abrir o clube. Onde elas se amontoam, o ponto preto marca a posição exata. Dados: Sports Value.</p>
+</div></section>
+<section class="secao"><div class="largura"><h2>O {sobe[0].c.nome} era o {ord(sobe[0].de)} dos 12 em receita. Hoje é o {ord(sobe[0].para)}.</h2>
+<Grafico desenho={corrida(CLUBES.map((c) => ({ c, r: cheios.map((a) => temporada(c.id, a)!.receita) })), cheios, [sobe[0].c.id, sobe[1].c.id, cai.c.id])} largo />
+<p>O {sobe[1].c.nome} subiu {extenso(sobe[1].de - sobe[1].para)} posições desde {cheios[0]}. O {curto(cai.c.nome)} caiu do {cai.de}º para o {cai.para}º lugar.</p></div></section>
+<section class="secao" style="padding-top:0"><div class="largura dupla">
+<div class="coluna"><h2>{verm.n.length === 1 ? `Em ${extenso(colunas.length)} anos, o ${verm.c.nome} só fechou no vermelho em ${verm.n[0]}` : `Em ${extenso(colunas.length)} anos, o ${verm.c.nome} fechou no vermelho ${extenso(verm.n.length)} vezes`}</h2>
+<table class="calor"><thead><tr><th scope="col"><span class="pular">Clube</span></th>{colunas.map((a) => <th scope="col">{a}</th>)}</tr></thead><tbody>{linhas.map((c) => <tr><th scope="row"><span class="nome">{c.nome}</span><abbr title={c.nome}>{c.sigla}</abbr></th>{colunas.map((a) => { const x = cel(RESULTADOS[c.id].find((r) => r[0] === a)?.[1]); return <td style={x.s}>{x.t}</td>; })}</tr>)}</tbody></table>
+<p class="nota">Resultado de cada ano em R$ milhões: azul é superávit, vermelho é déficit. Ordem pela soma dos anos.</p></div>
+<div class="coluna"><h2>O {curto(acima.c.nome)} jogou acima do bolso. {curto(abaixo[0].c.nome)} e {curto(abaixo[1].c.nome)}, abaixo.</h2><Grafico desenho={bolso(tab, anoB)} /><p class="nota">Posição entre os 20 clubes da Série A de {anoB}. Dados: EY.</p></div></div></section>
+<section class="secao tinta"><div class="largura dupla meio"><div class="coluna"><h2>{ok.length ? `Balanços de ${prox}: ${ok.length} de 12` : 'Abril é mês de balanço'}</h2><p>Os clubes têm até 30 de abril de {prox + 1} para publicar as contas de {prox}. A camisa ganha cor quando o balanço entra no site.</p></div>
+<ul class="camisas">{CLUBES.map((c) => <li class={ok.includes(c) ? '' : 'espera'}><Camisa id={c.id} />{c.nome}</li>)}</ul></div></section>
+</main>
+<script type="application/json" id="quadros" set:html={JSON.stringify({ t: titulos, q: D.map((d) => d.quadros) })} />
+<script>
+const d = JSON.parse(document.getElementById('quadros')!.textContent!), svgs = [...document.querySelectorAll<HTMLElement>('main section:first-child .grafico svg')];
+document.querySelectorAll<HTMLButtonElement>('.anos button').forEach((b) => b.addEventListener('click', () => {
+  const a = b.dataset.ano!;
+  document.querySelectorAll('.anos button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  document.getElementById('titulo')!.textContent = d.t[a];
+  svgs.forEach((s, i) => {
+    s.querySelectorAll<SVGElement>('[data-camisa]').forEach((g) => { const p = d.q[i][a][g.dataset.camisa!]; g.style.display = p ? '' : 'none'; if (p) g.style.transform = `translate(${p[2]}px,${p[3]}px)`; });
+    s.querySelectorAll<SVGElement>('[data-guia]').forEach((g) => { const p = d.q[i][a][g.dataset.guia!]; g.style.display = p ? '' : 'none'; if (!p) return; const l = g.querySelector('line')!, c = g.querySelector('circle')!; ['x1', 'y1', 'x2', 'y2'].forEach((k, j) => l.setAttribute(k, p[j])); c.setAttribute('cx', p[0]); c.setAttribute('cy', p[1]); });
+  });
+}));
+</script>
+</Base>

@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import Camisa from '../../components/Camisa.astro';
+import { CLUBES } from '../../lib/clubes';
+import { TEMPORADAS } from '../../lib/dados';
+import { pagina } from '../../lib/historias';
+import { link } from '../../lib/link';
+const l = CLUBES.map((c) => ({ c, ano: TEMPORADAS[c.id].at(-1)!.ano, titulo: pagina(c, TEMPORADAS[c.id].at(-1)!.ano).titulo }));
+---
+<Base titulo="Os 12 clubes | FinFut" descricao="Escolha um clube e veja as contas de cada temporada desde 2019." atual="Clubes">
+<main id="conteudo" class="largura" style="padding-block:20px 80px;display:flex;flex-direction:column;gap:44px"><h1>Escolha a camisa</h1>
+<ul class="clubes">{l.map(({ c, ano, titulo }) => <li><a href={link(`clubes/${c.id}/`)}><Camisa id={c.id} /><span><b>{c.nome}</b>{ano}: {titulo}</span></a></li>)}</ul></main>
+</Base>

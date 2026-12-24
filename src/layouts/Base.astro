@@ -1,0 +1,36 @@
+---
+import '@fontsource/sofia-sans-extra-condensed/latin-800.css';
+import '@fontsource/sofia-sans-semi-condensed/latin-400.css';
+import '@fontsource/sofia-sans-semi-condensed/latin-500.css';
+import '@fontsource/sofia-sans-semi-condensed/latin-600.css';
+import '@fontsource/sofia-sans-semi-condensed/latin-700.css';
+import '@fontsource/sofia-sans-semi-condensed/latin-800.css';
+import '../estilo.css';
+import { TEE } from '../lib/camisas';
+import { link } from '../lib/link';
+interface Props { titulo: string; descricao: string; atual?: string; topo?: string; tinta?: string }
+const { titulo, descricao, atual, topo = 'transparent', tinta = '#15181B' } = Astro.props;
+const itens = [['Início', ''], ['Clubes', 'clubes/'], ['Clássicos', 'classicos/'], ['Como fazemos', 'como-fazemos/']];
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{titulo}</title>
+<meta name="description" content={descricao} />
+<meta property="og:title" content={titulo} /><meta property="og:description" content={descricao} /><meta property="og:type" content="website" /><meta property="og:locale" content="pt_BR" />
+<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+<link rel="icon" type="image/svg+xml" href={link('favicon.svg')} />
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><clipPath id="tee"><path d={TEE}></path></clipPath></defs></svg>
+<header class="barra" style={`background:${topo};color:${tinta}`}><div class="largura">
+<a class="marca" href={link()}>FinFut</a>
+<nav aria-label="Principal">{itens.map(([n, p]) => <a href={link(p)} aria-current={n === atual ? 'page' : undefined}>{n}</a>)}</nav>
+</div></header>
+<slot />
+<footer class="rodape"><div class="largura"><p>Os números vêm dos balanços publicados pelos clubes e de levantamentos citados em cada página. Achou um erro? <a href={link('como-fazemos/#correcoes')}>Veja como avisar</a>.</p><p><a href={link('dados.csv')}>Baixar os dados em CSV</a></p></div></footer>
+</body>
+</html>

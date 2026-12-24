@@ -1,0 +1,18 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { parse } from 'yaml';
+import { conferir } from '../scripts/regras.mjs';
+const modelo = () => parse(readFileSync(new URL('./modelo.md', import.meta.url), 'utf8').split(/^---\s*$/m)[1]);
+const erros = (f) => { const b = modelo(); f(b); return conferir(b).erros.join(' | '); };
+test('o balanço do São Paulo de 2025 fecha', () => assert.deepEqual(conferir(parse(readFileSync(new URL('../dados/balancos/sao-paulo/2025.md', import.meta.url), 'utf8').split(/^---\s*$/m)[1])).erros, []));
+test('o modelo fecha', () => assert.equal(erros(() => {}), ''));
+test('receita que não soma é erro', () => assert.match(erros((b) => { b.receitas[0].valor += 500; }), /soma das receitas não fecha/i));
+test('despesa que não soma é erro', () => assert.match(erros((b) => { b.despesas[0].valor -= 500; }), /soma das despesas não fecha/i));
+test('ativo diferente de passivo mais patrimônio é erro', () => assert.match(erros((b) => { b.balanco.ativo_circulante.valor += 900; }), /Ativo = passivo/));
+test('resultado errado é erro', () => assert.match(erros((b) => { b.resultado.valor = 1; }), /Receitas menos despesas/));
+test('página que não existe é erro', () => assert.match(erros((b) => { b.resultado.pag = 999; }), /página 999/));
+test('número com casa decimal é erro', () => assert.match(erros((b) => { b.receitas[0].valor = 1085.035; }), /inteiro/));
+test('vazio sem explicação é erro, com explicação passa', () => { assert.match(erros((b) => { b.despesas.push({ nome: 'X', grupo: 'outros', valor: null }); }), /inteiro/); assert.equal(erros((b) => { b.despesas.push({ nome: 'X', grupo: 'outros', valor: null, situacao: 'nao_divulgado' }); }), ''); });
+test('vencimento maior que a dívida é erro', () => assert.match(erros((b) => { b.credores[0].vence = 1e9; }), /vence precisa/));
+test('clube desconhecido e lista ausente não derrubam o validador', () => { assert.match(erros((b) => { b.clube = 'ibis'; delete b.receitas; delete b.balanco; }), /não existe/); assert.ok(conferir(null).erros.length); });
