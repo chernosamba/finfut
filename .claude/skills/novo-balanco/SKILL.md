@@ -10,6 +10,7 @@ Entrada: clube, ano, PDF anexado e link oficial. Se faltar o link, peça. Clube 
 1. Leia o parecer do auditor, o balanço patrimonial, a demonstração de resultado e as notas de receita, despesa, dívida e eventos subsequentes. PDF escaneado: leia as páginas como imagem.
 2. Copie `testes/modelo.md` para `dados/balancos/<clube>/<ano>.md` e preencha. Use `dados/balancos/sao-paulo/2025.md` como exemplo completo. `pag` é a página contada pelo leitor de PDF.
 3. Classifique as receitas: `venda_atletas`, `recorrente` ou `nao_recorrente` (desconto de impostos, reversão de provisão, luvas, venda de direitos futuros). Marque com `destaque: true` o item único que muda a leitura do resultado.
+   Muitas SAFs lançam a venda de atletas fora da receita operacional, em "outras receitas". Some à receita e explique num comentário. Mecanismo de solidariedade entra como `venda_atletas`.
 4. Releia o PDF do zero e compare valor por valor. Divergiu? Volte à página e resolva.
 5. Rode `npm run validar`. Se um total não fechar, procure o erro na leitura. Se o próprio clube publicou uma soma errada, pare e conte ao dono.
 6. Compare `anterior` com o balanço do ano passado, se existir. Valor reapresentado pelo clube deve ser citado no resumo.
