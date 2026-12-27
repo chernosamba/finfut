@@ -29,7 +29,7 @@ export function cascata(b: Balanco, cor: string): Desenho {
     if (w < 500) {
       const x0 = 132, x = (v: number) => x0 + ((v - min) / (topo - min)) * (w - x0 - 2);
       p.forEach(([n, v, d], i) => { const a = cur; cur += v; const y = i * 34, e = x(Math.min(a, cur)), r = x(Math.max(a, cur)), t = (v > 0 ? '+' : '') + nf(v);
-        g += (n.length > 21 ? quebra(n, 22).slice(0, 2).map((q, j) => T(0, y + 14 + j * 13, q, 13)).join('') : T(0, y + 20, n, 14.5)) + R(e, y + 5, Math.max(r - e, 1.5), 23, cf(v, d)) + (e > x0 + 44 ? T(e - 5, y + 22, t, 15, 700, 'end') : T(r + 5, y + 22, t, 15, 700)) + L(x(cur), y + 28, x(cur), y + 39); });
+        g += (n.length > 21 ? quebra(n, 22).slice(0, 2).map((q, j) => T(0, y + 14 + j * 13, q, 13)).join('') : T(0, y + 20, n, 14.5)) + R(e, y + 5, Math.max(r - e, 1.5), 23, cf(v, d)) + (r + 46 > w && r - e > 60 ? T(r - 6, y + 22, t, 15, 700, 'end', '#fff') : e > x0 + 44 ? T(e - 5, y + 22, t, 15, 700, 'end') : T(r + 5, y + 22, t, 15, 700)) + L(x(cur), y + 28, x(cur), y + 39); });
       const y = p.length * 34; g += T(0, y + 24, nome, 18, 800) + R(x(Math.min(0, fim)), y + 5, x(Math.max(0, fim)) - x(Math.min(0, fim)), 27, fim >= 0 ? TINTA : cor) + T(x(Math.max(0, fim)) + 8, y + 29, nf(fim), 28, 800);
       return svg(w, y + 40, g, `Da receita ao ${nome.toLowerCase()}`);
     }

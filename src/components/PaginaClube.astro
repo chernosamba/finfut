@@ -31,7 +31,7 @@ const opinioes: Record<string, string> = { sem_ressalva: 'O auditor assinou sem 
   : g.map((s) => <section class:list={['secao', s.fundo]} style={estilo(s)}>{s.largo
     ? <div class="largura"><Titulo s={s} b={P.b} parte="cima" /><Grafico desenho={s.desenho!} largo /><Titulo s={s} b={P.b} parte="baixo" /></div>
     : <div class="largura dupla meio"><div class="coluna"><Titulo s={s} b={P.b} parte="cima" /><Titulo s={s} b={P.b} parte="baixo" /></div><Grafico desenho={s.desenho!} /></div>}</section>))}
-{P.b && <section class="secao tinta"><div class="largura dupla"><div class="coluna"><h2>{opinioes[P.b.auditoria.opiniao]}</h2>{P.b.auditoria.resumo && <p>{P.b.auditoria.resumo} <a href={`${P.b.fonte.url}#page=${P.b.auditoria.pag}`}>Página {P.b.auditoria.pag} do balanço</a>.</p>}</div>{P.b.observacoes?.map((o) => <div class="coluna"><h2>{o.titulo}</h2><p>{o.texto}</p></div>)}</div></section>}
+{P.b && <section class="secao tinta"><div class="largura dupla"><div class="coluna"><h2>{opinioes[P.b.auditoria.opiniao]}</h2>{P.b.auditoria.resumo && <p>{P.b.auditoria.resumo} <a href={/\.pdf$/i.test(P.b.fonte.url) ? `${P.b.fonte.url}#page=${P.b.auditoria.pag}` : P.b.fonte.url}>Página {P.b.auditoria.pag} do balanço</a>.</p>}</div>{P.b.observacoes?.map((o) => <div class="coluna"><h2>{o.titulo}</h2><p>{o.texto}</p></div>)}</div></section>}
 <div class="largura" style="padding-block:28px"><p class="nota">{P.b ? <Fragment>Fonte: <a href={P.b.fonte.url}>{P.b.fonte.titulo}</a>. {P.b.status === 'rascunho' && 'Leitura ainda não revisada. '}</Fragment> : null}{P.t.origem === 'levantamento' && 'As comparações entre clubes e entre anos usam o levantamento da Sports Value de maio de 2026.'}</p></div>
 </main>
 </Base>

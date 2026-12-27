@@ -17,7 +17,7 @@ corinthians:
 atletico-mg:
   2025: { titulo: "Perdeu R$ 132 para cada R$ 100 que faturou", grafico: quadrados }
 cruzeiro:
-  2025: { titulo: "O marketing foi de R$ 73 milhões para R$ 332 milhões", grafico: fluxo }
+  2025: { titulo: "O patrocínio quintuplicou, mas o prejuízo continuou", grafico: cascata }
 fluminense:
   2025: { titulo: O dinheiro da TV triplicou em um ano, grafico: fluxo }
 gremio:
