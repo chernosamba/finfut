@@ -13,7 +13,7 @@ palmeiras:
 botafogo:
   2025: { titulo: Mais da metade do dinheiro veio da venda de jogadores, grafico: fluxo }
 corinthians:
-  2025: { titulo: A dívida triplicou desde 2019, grafico: trajetoria }
+  2025: { titulo: Um desconto de impostos reduziu o prejuízo, grafico: cascata }
 atletico-mg:
   2025: { titulo: "Perdeu R$ 132 para cada R$ 100 que faturou", grafico: quadrados }
 cruzeiro:
